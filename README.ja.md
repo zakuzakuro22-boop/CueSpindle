@@ -1,10 +1,14 @@
-# FrameSync Engine
+# CueSpindle
+
+**Precision Timeline & Frame Retiming Toolkit**
+
+[比較デモを開く](https://zakuzakuro22-boop.github.io/CueSpindle/) · [v0.1.0 ソース一式（ZIP）](https://github.com/zakuzakuro22-boop/CueSpindle/archive/refs/tags/v0.1.0.zip)
 
 [English](README.md) ・ [API仕様](docs/API.ja.md) ・ [検証結果](docs/VALIDATION.md) ・ [変更履歴](CHANGELOG.md) ・ [安全な報告方法](SECURITY.md)
 
-120 fpsで1フレームだけ見せた演出を24 fpsに変換すると、両端が同じ11番に丸められ、演出が消えることがあります。FrameSync Engineは1フレーム分の表示を確保し、その結果、映像と音声・字幕の開始が何ミリ秒ずれたかを示します。
+120 fpsで1フレームだけ見せた演出を24 fpsに変換すると、両端が同じ11番に丸められ、演出が消えることがあります。CueSpindleは1フレーム分の表示を確保し、その結果、映像と音声・字幕の開始が何ミリ秒ずれたかを示します。
 
-**0.1.0は非公開のリリース候補です。** FrameSync Engine独自のコードと文書には[MITライセンス](LICENSE)を適用しています。同梱するライブラリの条件は[第三者表記](THIRD_PARTY_NOTICES.md)を参照してください。npmでは配布していません。
+**v0.1.0**　 CueSpindle独自のコードと文書には[MITライセンス](LICENSE)を適用しています。同梱するライブラリの条件は[第三者表記](THIRD_PARTY_NOTICES.md)を参照してください。npmでは配布していません。上記のZIPを展開してから次の手順に進んでください。
 
 ## 最初の起動
 
@@ -24,7 +28,7 @@ npm run test:readme
 次をプロジェクト直下のpackage.jsonと同じ場所に `example.mjs` として保存し、`node example.mjs` を実行してください。パッケージ名はこのプロジェクト自身を参照します。行末コメントと同じ5行を確認できます。
 
 ```js
-import { convertTimeline, framesToSeconds, convertFrame } from 'framesync-engine'
+import { convertTimeline, framesToSeconds, convertFrame } from 'cuespindle'
 
 console.log(framesToSeconds(30000, 29.97))      // 1001
 console.log(String(convertFrame(24000, 23.976, 59.94))) // 60000
@@ -68,10 +72,10 @@ console.log(report.diagnostics.some(d => d.code === 'TARGET_DRIFT')) // true
 
 ## 他のプロジェクトに組み込む
 
-先にソースをビルドします。ソースのフォルダー名が `FrameSync-Engine` なら、同じ親フォルダーにある別のnpmプロジェクトで `npm install --ignore-scripts ../FrameSync-Engine` を実行し、上の例を利用側でも試せます。フォルダー名は実際のパスに合わせてください。ローカル参照のため、元のフォルダーを残します。
+先にソースをビルドします。ソースのフォルダー名が `CueSpindle` なら、同じ親フォルダーにある別のnpmプロジェクトで `npm install --ignore-scripts ../CueSpindle` を実行し、上の例を利用側でも試せます。フォルダー名は実際のパスに合わせてください。ローカル参照のため、元のフォルダーを残します。
 
 - JavaScriptはES Modulesです。TypeScriptは `.mts` または `"type": "module"` のプロジェクトにし、ES2022とNodeNextを指定します。[型付きの利用例](tests/consumer.ts)も参照してください。
-- ブラウザーでは通常のscriptタグで `dist/framesync.global.js` を先に読み込み、`FrameSync.framesToSeconds(30000, 29.97)` のように呼びます。単体変換のbigintはJSON保存前に文字列化します。タイムラインの結果はそのままJSONにできます。
+- ブラウザーでは通常のscriptタグで `dist/cuespindle.global.js` を先に読み込み、`CueSpindle.framesToSeconds(30000, 29.97)` のように呼びます。単体変換のbigintはJSON保存前に文字列化します。タイムラインの結果はそのままJSONにできます。
 - 対象は固定FPSの時刻情報です。動画や音声の内容解析、フレーム補間、音声の再サンプリング、可変FPS解析、SMPTE表示は行いません。同期差を比較する境界はラベルで指定します。
 
 [開発参加ガイド](CONTRIBUTING.md) ・ [第三者表記](THIRD_PARTY_NOTICES.md) ・ [初回リリースノート](docs/RELEASE_NOTES_v0.1.0.md) ・ [開発計画](docs/ROADMAP.md)

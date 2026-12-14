@@ -5,7 +5,7 @@ import {
   secondsToFrames,
   framesToSeconds,
   convertTimeline,
-} from 'framesync-engine'
+} from 'cuespindle'
 
 const n: bigint = secondsToFrames('0.001', 59.94, 'ceil')
 const t: string = framesToSeconds(n, 59.94)

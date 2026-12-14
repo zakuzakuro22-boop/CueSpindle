@@ -1,10 +1,14 @@
-# FrameSync Engine
+# CueSpindle
+
+**Precision Timeline & Frame Retiming Toolkit**
+
+[Try the demo](https://zakuzakuro22-boop.github.io/CueSpindle/) · [Download v0.1.0 source (ZIP)](https://github.com/zakuzakuro22-boop/CueSpindle/archive/refs/tags/v0.1.0.zip)
 
 [日本語](README.ja.md) · [API](docs/API.md) · [Tests](docs/VALIDATION.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
 
-What happens to a one-frame edit when you export 120 fps footage at 24 fps? If both boundaries round to frame 11, the edit disappears. FrameSync Engine can reserve a frame for it, then show how far the sound and subtitle cues moved relative to the picture.
+What happens to a one-frame edit when you export 120 fps footage at 24 fps? If both boundaries round to frame 11, the edit disappears. CueSpindle can reserve a frame for it, then show how far the sound and subtitle cues moved relative to the picture.
 
-**0.1.0 release candidate.** Original FrameSync Engine code and documentation are licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components. This repository is private. No npm package has been published.
+**v0.1.0** Original CueSpindle code and documentation are licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components. Download and extract the source archive to get started. No npm package is published.
 
 ## Quick start from source
 
@@ -24,7 +28,7 @@ Expect 34 passing tests and two passing README examples. Open `demo/index.html` 
 Save the following as `example.mjs` beside the root package.json, then run `node example.mjs`. Node resolves the package from this project itself. You should see five lines matching the comments.
 
 ```js
-import { convertTimeline, framesToSeconds, convertFrame } from 'framesync-engine'
+import { convertTimeline, framesToSeconds, convertFrame } from 'cuespindle'
 
 console.log(framesToSeconds(30000, 29.97))      // 1001
 console.log(String(convertFrame(24000, 23.976, 59.94))) // 60000
@@ -68,10 +72,10 @@ For 23.976, 29.97 and 59.94 fps the rates are 24000/1001, 30000/1001 and 60000/1
 
 ## Use it in another project
 
-Build the source first. From a **different** npm project next to a source folder named `FrameSync-Engine`, run `npm install --ignore-scripts ../FrameSync-Engine` (adjust the path to the actual folder). Save the same sample as `example.mjs` there. This is a local path, not a registry installation. Keep the source folder in place.
+Build the source first. From a **different** npm project next to a source folder named `CueSpindle`, run `npm install --ignore-scripts ../CueSpindle` (adjust the path to the actual folder). Save the same sample as `example.mjs` there. This is a local path, not a registry installation. Keep the source folder in place.
 
 - JavaScript uses ES modules. TypeScript consumers can use `.mts` or a project with `"type": "module"`, target ES2022 and NodeNext resolution. See [the typed consumer](tests/consumer.ts).
-- For a classic browser script, load `dist/framesync.global.js` before your code and call `FrameSync.framesToSeconds(30000, 29.97)`. Use strings for JSON serialization of the scalar bigint frame results. The timeline report already uses JSON-compatible values.
+- For a classic browser script, load `dist/cuespindle.global.js` before your code and call `CueSpindle.framesToSeconds(30000, 29.97)`. Use strings for JSON serialization of the scalar bigint frame results. The timeline report already uses JSON-compatible values.
 - This is a constant-frame-rate metadata library. It does not analyze recordings, interpolate images, resample audio, read variable frame-rate timestamps or format SMPTE timecodes. Only explicitly linked edges are compared.
 
 [Contribution guide](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release notes](docs/RELEASE_NOTES_v0.1.0.md) · [Roadmap](docs/ROADMAP.md)

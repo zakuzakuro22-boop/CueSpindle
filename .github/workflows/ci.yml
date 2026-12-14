@@ -1,4 +1,4 @@
-name: FrameSync CI
+name: CueSpindle CI
 on:
   push:
     branches: [main]

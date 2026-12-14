@@ -6,7 +6,7 @@ const files = new Map([
   ['index.html', 'demo/index.html'],
   ['app.js', 'demo/app.js'],
   ['style.css', 'demo/style.css'],
-  ['framesync.global.js', 'dist/framesync.global.js'],
+  ['cuespindle.global.js', 'dist/cuespindle.global.js'],
   ['THIRD_PARTY_NOTICES.txt', 'dist/THIRD_PARTY_NOTICES.txt'],
   ['LICENSE.txt', 'LICENSE'],
 ])

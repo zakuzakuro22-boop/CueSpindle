@@ -1,6 +1,6 @@
-# Contributing to FrameSync Engine
+# Contributing to CueSpindle
 
-This private release candidate is licensed under the [MIT License](LICENSE). Submit only work you have the right to license under these terms and preserve all third-party notices. Contact the maintainer before proposing a new dependency or contributing external materials.
+CueSpindle is licensed under the [MIT License](LICENSE). Submit only work you have the right to license under these terms and preserve all third-party notices. Contact the maintainer before proposing a new dependency or contributing external materials.
 
 ## Reproduce a timing issue
 

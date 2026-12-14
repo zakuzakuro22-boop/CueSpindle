@@ -1,10 +1,10 @@
 {
-  "name": "framesync-engine",
+  "name": "cuespindle",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Frame-accurate retiming and diagnostics for fixed-rate timelines",
+  "description": "Precision Timeline & Frame Retiming Toolkit",
   "engines": {
     "node": ">=22"
   },

@@ -10,7 +10,7 @@ const files = new Map([
   ['index.html', 'text/html'],
   ['style.css', 'text/css'],
   ['app.js', 'text/javascript'],
-  ['framesync.global.js', 'text/javascript'],
+  ['cuespindle.global.js', 'text/javascript'],
   ['LICENSE.txt', 'text/plain'],
   ['THIRD_PARTY_NOTICES.txt', 'text/plain'],
 ])
@@ -92,10 +92,10 @@ async function exercise(browser, url, hosted) {
 
   assert.deepEqual(
     await page.evaluate(() => [
-      FrameSync.normalizeFps('2997e-2'),
-      FrameSync.framesToSeconds(30000, 29.97),
-      String(FrameSync.convertFrame(9007199254740993n, 29.97, 59.94)),
-      String(FrameSync.secondsToFrames('0.4999999999999999999', 1)),
+      CueSpindle.normalizeFps('2997e-2'),
+      CueSpindle.framesToSeconds(30000, 29.97),
+      String(CueSpindle.convertFrame(9007199254740993n, 29.97, 59.94)),
+      String(CueSpindle.secondsToFrames('0.4999999999999999999', 1)),
     ]),
     ['30000/1001', '1001', '18014398509481986', '0'],
   )

@@ -13,15 +13,15 @@ const notices = [
   'Fraction.js ' + pkg.dependencies['fraction.js'] + '\n' + fraction,
   'esbuild ' + pkg.devDependencies.esbuild + ' (generated helpers)\n' + esbuild,
 ]
-const banner = ['FrameSync Engine ' + pkg.version + '\n' + license, ...notices]
+const banner = ['CueSpindle ' + pkg.version + '\n' + license, ...notices]
   .map((s) => '/*! ' + s + '\n*/')
   .join('\n')
 const { metafile } = await build({
   entryPoints: ['dist/index.js'],
   bundle: true,
   metafile: true,
-  outfile: 'dist/framesync.global.js',
-  globalName: 'FrameSync',
+  outfile: 'dist/cuespindle.global.js',
+  globalName: 'CueSpindle',
   format: 'iife',
   target: 'es2022',
   legalComments: 'inline',

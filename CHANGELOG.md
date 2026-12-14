@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · 0.1.0 candidate
+## 0.1.0 · 2026-12-15
 
 ### Added
 
@@ -19,4 +19,4 @@
 ### Limitations
 
 - Every cue needs positive duration. Exact decimal comparisons preserve even tiny gaps. Converting timestamps does not retime media.
-- There is no prior public release. See the [candidate notes](docs/RELEASE_NOTES_v0.1.0.md).
+- See the [initial release notes](docs/RELEASE_NOTES_v0.1.0.md).

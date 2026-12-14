@@ -1,8 +1,8 @@
-# FrameSync Engine · API reference (0.1.0)
+# CueSpindle · API reference (0.1.0)
 
 [日本語](API.ja.md) · [Getting started](../README.md)
 
-The ESM entry point and browser global `FrameSync` provide the same five functions. The TypeScript declarations are built from [time.ts](../src/time.ts) and [index.ts](../src/index.ts).
+The ESM entry point and browser global `CueSpindle` provide the same five functions. The TypeScript declarations are built from [time.ts](../src/time.ts) and [index.ts](../src/index.ts).
 
 ## Time and rate conventions
 

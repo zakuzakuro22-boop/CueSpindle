@@ -126,8 +126,8 @@ function render() {
     targetFps = $('to').value,
     toleranceMs = Number($('threshold').value)
   const input = { sourceFps, targetFps, tracks, frameCount, toleranceMs }
-  const r = FrameSync.convertTimeline(input)
-  const frame = (x) => Number(FrameSync.convertFrame(x, sourceFps, targetFps))
+  const r = CueSpindle.convertTimeline(input)
+  const frame = (x) => Number(CueSpindle.convertFrame(x, sourceFps, targetFps))
   const simple = tracks.map((t) => ({
     ...t,
     ok: true,
@@ -150,7 +150,7 @@ function render() {
   $('peak').textContent = ms(r.maxErrorMs)
   $('lanes').replaceChildren()
   plot(simple, total, '個別に四捨五入', lost ? lost + ' 件が消失' : '消失なし')
-  plot(r.tracks, total, 'FrameSync Engine', r.ok ? '全区間を保持' : '一部または全体を停止')
+  plot(r.tracks, total, 'CueSpindle', r.ok ? '全区間を保持' : '一部または全体を停止')
   const group = r.sync[0]
   $('sync').classList.toggle('bad', !r.ok || r.diagnostics.some((x) => x.code === 'TARGET_DRIFT'))
   $('sync').textContent = group

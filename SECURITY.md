@@ -1,10 +1,10 @@
 # Security policy
 
-This repository is being prepared for its first release. No public version is currently supported. Review applies to the current candidate. Future supported versions will be recorded here.
+Security reports are welcome for CueSpindle v0.1.0. Please identify the affected release or commit and the version of your runtime.
 
 ## Reporting a vulnerability
 
-Do **not** use a public issue, discussion, pull request or sample project to disclose sensitive details. Once private vulnerability reporting is enabled on the official repository, use **Security → Report a vulnerability**. If this is unavailable, use an existing private channel directly with the maintainer to request a confidential contact route. Wait for that route before sharing details. There is currently no public reporting inbox.
+Do **not** use a public issue, discussion, pull request or sample project to disclose sensitive details. Where available, use **Security → Report a vulnerability**. If this is unavailable, use an existing private channel directly with the maintainer to request a confidential contact route. Wait for that route before sharing details. There is currently no public reporting inbox.
 
 Include the affected revision or version, runtime, a minimal synthetic reproducer, expected behavior and impact. Remove real videos, private filenames, credentials and unpublished source data. The maintainer should reproduce privately, assess affected versions, coordinate a fix, add regression tests and agree on disclosure timing before publishing details.
 
@@ -16,4 +16,4 @@ The demo uses synthetic local data. It needs no uploads or API keys. Review [dep
 
 ## 日本語
 
-機密性のある問題は公開IssueやPRに記載しないでください。正式リポジトリで非公開報告が有効になった後は Security の「Report a vulnerability」を利用してください。利用できない間は、既知の非公開経路で管理者に連絡方法を確認し、経路が確立するまで詳細の送信を控えてください。再現には個人情報や映像素材を含まない最小限の時刻データを使用してください。
+機密性のある問題は公開IssueやPRに記載しないでください。正式リポジトリで非公開報告が利用できる場合は Security の「Report a vulnerability」を利用してください。利用できない間は、既知の非公開経路で管理者に連絡方法を確認し、経路が確立するまで詳細の送信を控えてください。再現には個人情報や映像素材を含まない最小限の時刻データを使用してください。

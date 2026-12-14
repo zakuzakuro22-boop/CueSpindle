@@ -6,7 +6,7 @@ import {
   framesToSeconds,
   convertFrame,
   convertTimeline,
-} from 'framesync-engine'
+} from 'cuespindle'
 
 const timeline = (events) => ({
   sourceFps: 30,

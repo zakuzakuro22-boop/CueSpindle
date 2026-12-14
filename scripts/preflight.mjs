@@ -24,7 +24,7 @@ for (const source of ['node_modules/fraction.js/LICENSE', 'node_modules/esbuild/
   const notice = read(source).trim().replaceAll('\r\n', '\n')
   assert.ok(notice.startsWith('MIT License\n'))
   for (const file of [
-    'dist/framesync.global.js',
+    'dist/cuespindle.global.js',
     'dist/THIRD_PARTY_NOTICES.txt',
     'THIRD_PARTY_NOTICES.md',
   ]) {
@@ -38,16 +38,16 @@ const siteFiles = [
   'index.html',
   'style.css',
   'app.js',
-  'framesync.global.js',
+  'cuespindle.global.js',
   'THIRD_PARTY_NOTICES.txt',
   'LICENSE.txt',
 ]
 assert.deepEqual(readdirSync('_site').sort(), siteFiles.sort())
-for (const file of ['framesync.global.js', 'THIRD_PARTY_NOTICES.txt']) {
+for (const file of ['cuespindle.global.js', 'THIRD_PARTY_NOTICES.txt']) {
   assert.equal(read('_site/' + file), read('dist/' + file))
 }
 assert.equal(read('_site/LICENSE.txt'), read('LICENSE'))
-assert.ok(read('_site/framesync.global.js').includes(license.replaceAll('\r\n', '\n')))
+assert.ok(read('_site/cuespindle.global.js').includes(license.replaceAll('\r\n', '\n')))
 const files = []
 function visit(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {

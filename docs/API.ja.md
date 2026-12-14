@@ -1,8 +1,8 @@
-# FrameSync Engine 0.1.0　API仕様
+# CueSpindle 0.1.0　API仕様
 
 [English](API.md) ・ [日本語README](../README.ja.md)
 
-ES Modulesとブラウザーの `FrameSync` は同じ5関数を提供する。型定義は [time.ts](../src/time.ts) と [index.ts](../src/index.ts) から生成する。
+ES Modulesとブラウザーの `CueSpindle` は同じ5関数を提供する。型定義は [time.ts](../src/time.ts) と [index.ts](../src/index.ts) から生成する。
 
 ## 時刻とフレームレート
 

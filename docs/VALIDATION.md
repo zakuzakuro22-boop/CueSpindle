@@ -1,10 +1,10 @@
 # 品質監査・検証結果 / Validation
 
-2026年12月15日　0.1.0 初回リリース候補。Windows x64、TypeScript 5.9.3、npm 11.21.3。試験には合成した数値だけを使用しました。
+2026年12月15日　0.1.0 初回リリース。Windows x64、TypeScript 5.9.3、npm 11.21.3。試験には合成した数値だけを使用しました。
 
 ## GitHub Actions
 
-[初回CIの実行記録](https://github.com/zakuzakuro22-boop/FrameSync-Engine/actions/runs/49388026825)（コミット `9bf8cb6`）では、全7ジョブが成功しました。
+[初回CIの実行記録](https://github.com/zakuzakuro22-boop/CueSpindle/actions/runs/49388026825)（コミット `9bf8cb6`）では、全7ジョブが成功しました。
 
 |実行環境|検査項目|結果|
 |---|---|---|
@@ -12,7 +12,7 @@
 |Ubuntu 24.04|Node.js 22、24、26を個別に実行|3/3 成功|
 |Ubuntu 24.04、Node.js 22|PlaywrightのChromium・Firefox・WebKitでデモを検査|1/1 成功|
 
-各Node.jsジョブで、ビルド、利用側の型検査、自動テスト34件、日英READMEの使用例、配信用ファイルの生成、ライセンスと公開対象の検査を行いました。ブラウザー3種は1つのジョブで試験しました。GitHub Pagesへのデプロイは行っていません。
+各Node.jsジョブで、ビルド、利用側の型検査、自動テスト34件、日英READMEの使用例、配信用ファイルの生成、ライセンスと公開対象の検査を行いました。ブラウザー3種は1つのジョブで試験しました。GitHub Pagesへの配信はCIとは別の手動ワークフローで行います。
 
 ## ローカル検証（Windows x64）
 
@@ -25,13 +25,13 @@
 |Firefox 142.0.1（Playwright版）|同じ2経路に合格。Mozillaの通常版は未検証|
 |WebKit 26.0（Playwright版）|同じ2経路に合格。Windowsのオフライン模擬はfile自体も拒否したため、外部リクエストを遮断して再試験|
 |Apple Safari / iOS Safari|未検証。WebKitの結果では代替できない|
-|GitHub Pages用ファイル|ワークフローをactionlintで静的検査。ローカルHTTP配信で確認。本番URLは未検証|
+|GitHub Pages用ファイル|ワークフローをactionlintで静的検査。ローカルHTTP配信で確認。本番配信の結果は[Pagesの実行記録](https://github.com/zakuzakuro22-boop/CueSpindle/actions/workflows/pages.yml)を参照|
 
 [既存25件](../tests/api.test.mjs)と[追加9件](../tests/audit.test.mjs)はそれぞれ成功。Node.jsのテスト件数に、ブラウザー・文書・型検査は含めません。上表のバージョンはローカルで使用したものです。
 
 ## 導入手順の検証
 
-Gitの公開候補36ファイルだけを別の一時ディレクトリに取り出し、依存とdistのない状態からNode.js 22で日英READMEの導入手順を実行しました。掲載例は両方の5出力を照合。別のnpmプロジェクトからもローカルパスで導入し、JavaScriptの同じ5出力とTypeScriptのstrict型検査を確認しました。npmレジストリからの製品インストールは対象外です。
+Git管理下の36ファイルだけを別の一時ディレクトリに取り出し、依存とdistのない状態からNode.js 22で日英READMEの導入手順を実行しました。掲載例は両方の5出力を照合。別のnpmプロジェクトからもローカルパスで導入し、JavaScriptの同じ5出力とTypeScriptのstrict型検査を確認しました。npmレジストリからの製品インストールは対象外です。
 
 ## 数値・区間処理
 

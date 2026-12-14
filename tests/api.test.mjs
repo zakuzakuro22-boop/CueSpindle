@@ -6,7 +6,7 @@ import {
   framesToSeconds,
   convertFrame,
   convertTimeline,
-} from 'framesync-engine'
+} from 'cuespindle'
 
 test('broadcast labels use the exact 1001 divisor and literal ratios win', () => {
   for (const [label, n] of [
