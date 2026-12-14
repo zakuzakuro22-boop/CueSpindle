@@ -12,8 +12,16 @@ FrameSync Engine helps editors check what survives a frame rate change. In the s
 
 Build from the source folder using the README. Check both `ok` and `diagnostics` before applying an edit. Scalar frame results are bigint. Timeline reports use JSON-safe rational strings. A 29.97 label means 30000/1001. Use 2997/100 to request the literal decimal rate.
 
-[Validation](VALIDATION.md) covers the local tests. Safari on Apple hardware and live GitHub deployments have not been verified. The tool operates on fixed-rate metadata. It does not decode media, change audio speed, infer sync points or implement SMPTE display timecodes. See [license status](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+## Verification
+
+[GitHub Actions](https://github.com/zakuzakuro22-boop/FrameSync-Engine/actions/runs/49388026825) passed all seven jobs for `9bf8cb6`. Six jobs each ran 34 automated tests on Node.js 22, 24 and 26 across Windows and Ubuntu 24.04. A seventh job exercised the demo with Playwright Chromium, Firefox and WebKit on Ubuntu 24.04. See [validation details](VALIDATION.md) for local versions and test cases.
+
+Safari on macOS and iOS remains unverified. GitHub Pages has not been deployed.
+
+## Scope
+
+The tool operates on fixed-rate metadata. It does not decode media, change audio speed, infer sync points or implement SMPTE display timecodes. See [license status](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 ## 日本語概要
 
-初回リリースの候補です。秒・フレームの相互変換、3種類の配置、同期差の診断を提供します。短い区間を保持した場合も、同じタイミングに置く予定の境界がどれだけ離れたかを確認できます。配布は開始していません。[日本語README](../README.ja.md) と [API仕様](API.ja.md) から導入方法、誤差、制約をご確認ください。
+初回リリースの候補です。GitHub ActionsはWindows・Ubuntu 24.04とNode.js 22・24・26の6構成、およびUbuntu上のブラウザー3種を検査する1ジョブの合計7件に合格しました。macOS・iOSのSafari実機は未検証です。秒・フレームの相互変換、3種類の配置、同期差の診断を提供します。短い区間を保持した場合も、同じタイミングに置く予定の境界がどれだけ離れたかを確認できます。配布は開始していません。[日本語README](../README.ja.md) と [API仕様](API.ja.md) から導入方法、誤差、制約をご確認ください。
