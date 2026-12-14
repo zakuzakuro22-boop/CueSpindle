@@ -1,0 +1,19 @@
+# FrameSync Engine 0.1.0 · Initial release notes
+
+**Private release candidate.** The [MIT License](../LICENSE) applies to the original FrameSync Engine work. No public release or npm distribution has occurred.
+
+FrameSync Engine helps editors check what survives a frame rate change. In the supplied 120 → 24 fps example, independent rounding collapses a one-frame cue. Continuous placement preserves that cue and reports the resulting 41.67 ms spread between linked video, audio and subtitle boundaries.
+
+## Included
+
+- Five functions for rational FPS normalization, exact seconds, rounded frames, cross-rate indices and timeline conversion.
+- Distinct policies for overlapping effects, spaced subtitles and adjoining cuts. Conflicts fail the affected track without a partial edit.
+- Typed ESM API, browser bundle, five interactive examples and documentation in [English](../README.md) and [Japanese](../README.ja.md).
+
+Build from the source folder using the README. Check both `ok` and `diagnostics` before applying an edit. Scalar frame results are bigint. Timeline reports use JSON-safe rational strings. A 29.97 label means 30000/1001. Use 2997/100 to request the literal decimal rate.
+
+[Validation](VALIDATION.md) covers the local tests. Safari on Apple hardware and live GitHub deployments have not been verified. The tool operates on fixed-rate metadata. It does not decode media, change audio speed, infer sync points or implement SMPTE display timecodes. See [license status](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
+## 日本語概要
+
+初回リリースの候補です。秒・フレームの相互変換、3種類の配置、同期差の診断を提供します。短い区間を保持した場合も、同じタイミングに置く予定の境界がどれだけ離れたかを確認できます。配布は開始していません。[日本語README](../README.ja.md) と [API仕様](API.ja.md) から導入方法、誤差、制約をご確認ください。

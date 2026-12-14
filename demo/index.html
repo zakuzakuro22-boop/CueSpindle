@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; connect-src 'none'; object-src 'none'; style-src 'self' file: 'unsafe-inline'; base-uri 'none'"
+    />
+    <title>FrameSync Engine · タイムライン比較</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../dist/framesync.global.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell mast">
+        <div class="brand">
+          <svg viewBox="0 0 42 36" aria-hidden="true">
+            <g fill="currentColor">
+              <path d="M0 2h32v7H0zm0 12h19v7H0zm0 12h10v7H0z" />
+              <path fill="#ff7650" d="M24 14h8v19h-8zm12 0h6v19h-6z" />
+            </g></svg
+          >FrameSync <span>Engine</span>
+        </div>
+        <div class="version">DEMO &nbsp; / &nbsp; 0.1.0</div>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">01 &nbsp; / &nbsp; RETIMING LAB</p>
+          <h1>タイムライン比較</h1>
+          <p>同じ素材を別のフレームレートに変換し、消えるカットや同期のずれを確認します。</p>
+        </div>
+        <button id="reset" type="button">初期設定に戻す</button>
+      </section>
+      <div class="grid">
+        <aside class="card">
+          <h2>変換設定</h2>
+          <label for="scene">サンプル</label
+          ><select id="scene">
+            <option value="cut">短いカットと同期</option>
+            <option value="gap">字幕間の空白</option>
+            <option value="overlap">イベントの重なり</option>
+            <option value="budget">フレーム不足</option>
+            <option value="range">出力範囲の超過</option>
+          </select>
+          <p id="description"></p>
+          <div class="rates">
+            <div>
+              <label for="from">元の fps</label
+              ><select id="from"></select>
+            </div>
+            <span>→</span>
+            <div>
+              <label for="to">変換先 fps</label
+              ><select id="to"></select>
+            </div>
+          </div>
+          <p id="exact" class="mono"></p>
+          <label for="threshold">ずれの許容値 <output id="limit" for="threshold"></output></label>
+          <input type="range" id="threshold" min="0" max="80" step="1" value="20" />
+          <div class="scale"><span>0 ms</span><span>80 ms</span></div>
+          <hr />
+          <h3>トラックの凡例</h3>
+          <div class="legend">
+            <span>映像</span><span>音声</span><span>字幕</span><span>短い印</span>
+          </div>
+          <p class="help">入力は合成した時間データです。音声や映像ファイルは読み込みません。</p>
+        </aside>
+        <div class="right">
+          <section class="metrics card" aria-live="polite">
+            <div><label>個別丸めで消失</label><strong id="lost"></strong></div>
+            <div><label>変換できた区間</label><strong id="kept"></strong></div>
+            <div><label>最大の境界誤差</label><strong id="peak"></strong></div>
+          </section>
+          <section class="card editor">
+            <div class="row">
+              <h2>フレーム配置</h2>
+              <span class="mono" id="count"></span>
+            </div>
+            <p class="note">横軸は変換先のフレーム番号です。破線は個別丸めで消える区間を示します。</p>
+            <div id="lanes"></div>
+            <div class="sync" id="sync"></div>
+          </section>
+          <section class="card diagnostics">
+            <div class="row">
+              <h2>診断結果</h2>
+              <span id="status"></span>
+            </div>
+            <div id="issues"></div>
+            <details>
+              <summary>区間ごとの変換誤差</summary>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>区間</th>
+                      <th>元の秒数 [開始, 終了)</th>
+                      <th>出力フレーム</th>
+                      <th>開始差 ms</th>
+                      <th>終了差 ms</th>
+                    </tr>
+                  </thead>
+                  <tbody id="times"></tbody>
+                </table>
+              </div>
+            </details>
+            <details>
+              <summary>API 入出力 · JSON</summary>
+              <pre id="data"></pre>
+            </details>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>FrameSync Engine　 /　固定フレームレート専用　 ·　計算はブラウザー内で完結します。</span>
+        <a href="../dist/THIRD_PARTY_NOTICES.txt">Third-party notices</a>
+        <a href="../LICENSE">License status</a>
+      </footer>
+    </main>
+  </body>
+</html>

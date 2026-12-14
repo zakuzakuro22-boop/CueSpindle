@@ -1,0 +1,45 @@
+{
+  "name": "framesync-engine",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Frame-accurate retiming and diagnostics for fixed-rate timelines",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.ja.md",
+    "docs/API.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/API.ja.md"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/browser.mjs",
+    "test": "npm run build && tsc -p tests && node --test tests/api.test.mjs tests/audit.test.mjs",
+    "test:browser": "node scripts/pages.mjs && node tests/browser.mjs",
+    "check": "npm test && npm run test:readme && npm run test:browser && npm run check:local",
+    "check:local": "node scripts/preflight.mjs",
+    "format": "prettier --write src tests scripts demo",
+    "build:pages": "npm run build && node scripts/pages.mjs",
+    "test:readme": "node scripts/readme-test.mjs",
+    "check:release": "node scripts/release-gate.mjs"
+  },
+  "dependencies": {
+    "fraction.js": "5.3.4"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}
